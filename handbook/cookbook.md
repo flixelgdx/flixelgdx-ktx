@@ -152,9 +152,9 @@ Put the cleanup in a `finally` block. ([Coroutines](coroutines.md#canceling))
 `Flixel.debug.console.command("god", usage = "god [on|off]", description = "...") { args -> ... }`
 ([Debugging Tools](debugging.md#console-commands))
 
-**...show my class in the inspector?**
-`Flixel.debug.inspector.inspect<Player>("Player") { int("Health", Player::health) { p, v -> p.health = v } }`
-([Debugging Tools](debugging.md#inspector-sections))
+**...show my class in the properties panel?**
+`Flixel.debug.properties.inspect<Player>("Player") { int("Health", Player::health) { p, v -> p.health = v } }`
+([Debugging Tools](debugging.md#properties-sections))
 
 **...build a debugger panel?**
 `Flixel.debug.panels.panel("game.tools", "Tools") { button("Heal") { player.heal() } }` ([Debugging Tools](debugging.md#custom-panels))

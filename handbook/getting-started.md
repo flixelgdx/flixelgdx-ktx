@@ -116,7 +116,7 @@ when it is imported, so the first thing to know is where each feature lives:
 | `org.flixelgdx.ktx.math`         | core   | Vector and rectangle operators, and `ease(...)` for ranges.          | [Math and Colors](math-and-colors.md) |
 | `org.flixelgdx.ktx.util`         | core   | Color helpers, `ease(...)` for color ranges, and `save(...)`.        | [Math and Colors](math-and-colors.md), [Saving](saving.md) |
 | `org.flixelgdx.ktx.async`        | core   | `launch`, `delay`, `await`, and the rest of the coroutine support.   | [Coroutines](coroutines.md) |
-| `org.flixelgdx.ktx.debug`        | core   | `debugOnly { }`, watches, console, inspector, and panel builders.    | [Debugging Tools](debugging.md) |
+| `org.flixelgdx.ktx.debug`        | core   | `debugOnly { }`, watches, console, properties, and panel builders.   | [Debugging Tools](debugging.md) |
 | `org.flixelgdx.ktx.ui`           | ui     | Widget builders, skins, bindings, filters, and widget tweens.        | [Building UIs](ui-building.md) |
 | `org.flixelgdx.ktx.ui.async`     | ui     | `awaitClick()`, `dialog(...)`, and the other widget awaits.          | [UI Events](ui-interaction.md) |
 | `org.flixelgdx.ktx.video`        | video  | `await()`, `playAndAwait()`, and `awaitReady()` for videos.          | [Videos](video.md) |
