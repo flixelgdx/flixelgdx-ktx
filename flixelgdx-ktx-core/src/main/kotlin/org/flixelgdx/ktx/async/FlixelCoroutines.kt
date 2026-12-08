@@ -29,8 +29,8 @@ import kotlin.coroutines.ContinuationInterceptor
 import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.startCoroutine
 import org.flixelgdx.Flixel
-import org.flixelgdx.FlixelManagers
 import org.flixelgdx.collections.FlixelArray
+import org.flixelgdx.manager.FlixelManager
 import org.flixelgdx.signal.FlixelSignalData.StateSwitchSignalData
 
 /**
@@ -158,7 +158,7 @@ private class GameThreadContinuation<T>(private val continuation: Continuation<T
  * check(Flixel.managers.contains(FlixelCoroutineManager))
  * ```
  */
-object FlixelCoroutineManager : FlixelManagers.Manager {
+object FlixelCoroutineManager : FlixelManager {
 
   /** The section name this manager uses in [Flixel.profiler]. */
   const val NAME: String = "ktx.coroutines"

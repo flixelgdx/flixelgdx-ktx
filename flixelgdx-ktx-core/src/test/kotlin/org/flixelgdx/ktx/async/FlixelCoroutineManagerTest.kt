@@ -29,7 +29,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import org.flixelgdx.Flixel
-import org.flixelgdx.FlixelManagers
+import org.flixelgdx.manager.FlixelManagers
 import org.flixelgdx.signal.FlixelSignal
 import org.flixelgdx.signal.FlixelSignalData.StateSwitchSignalData
 
