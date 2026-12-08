@@ -24,10 +24,11 @@
 package org.flixelgdx.ktx.async
 
 import kotlin.coroutines.resume
-import org.flixelgdx.debug.feeds.FlixelDebugInspector
+import org.flixelgdx.debug.feeds.FlixelDebugProperties
 
 /**
- * Suspends until an object of type [T] is selected in the debugger's inspector, then returns it.
+ * Suspends until an object of type [T] is selected in the debugger's properties panel, then returns
+ * it.
  *
  * Useful for debug tools that need a target, such as a console command that waits for you to pick
  * an enemy:
@@ -35,7 +36,7 @@ import org.flixelgdx.debug.feeds.FlixelDebugInspector
  * Flixel.debug.console.register("kill") {
  *   launch {
  *     Flixel.info("Pick an enemy to kill.")
- *     Flixel.debug.inspector.awaitSelectionOf<Enemy>().kill()
+ *     Flixel.debug.properties.awaitSelectionOf<Enemy>().kill()
  *   }
  * }
  * ```
@@ -46,12 +47,12 @@ import org.flixelgdx.debug.feeds.FlixelDebugInspector
  * @param T The type of object to wait for.
  * @return The selected object.
  */
-suspend inline fun <reified T : Any> FlixelDebugInspector.awaitSelectionOf(): T {
-  var listener: FlixelDebugInspector.SelectionListener? = null
+suspend inline fun <reified T : Any> FlixelDebugProperties.awaitSelectionOf(): T {
+  var listener: FlixelDebugProperties.SelectionListener? = null
   try {
     return suspendCancellable { cont ->
       val waiter =
-        FlixelDebugInspector.SelectionListener { selected ->
+        FlixelDebugProperties.SelectionListener { selected ->
           if (selected is T && cont.isActive) {
             cont.resume(selected)
           }
@@ -60,7 +61,8 @@ suspend inline fun <reified T : Any> FlixelDebugInspector.awaitSelectionOf(): T 
       addSelectionListener(waiter)
     }
   } finally {
-    // The inspector walks its listener list while it notifies, so removing a listener from inside
+    // The properties feed walks its listener list while it notifies, so removing a listener from
+    // inside
     // the callback would skip the next one. The coroutine resumes on the dispatcher, after that
     // walk has finished, so removing it here is safe.
     listener?.let { removeSelectionListener(it) }
@@ -68,11 +70,11 @@ suspend inline fun <reified T : Any> FlixelDebugInspector.awaitSelectionOf(): T 
 }
 
 /**
- * Suspends until any object is selected in the debugger's inspector, then returns it.
+ * Suspends until any object is selected in the debugger's properties panel, then returns it.
  *
  * Clearing the selection is ignored.
  *
  * @return The selected object.
  * @see awaitSelectionOf
  */
-suspend fun FlixelDebugInspector.awaitSelection(): Any = awaitSelectionOf<Any>()
+suspend fun FlixelDebugProperties.awaitSelection(): Any = awaitSelectionOf<Any>()

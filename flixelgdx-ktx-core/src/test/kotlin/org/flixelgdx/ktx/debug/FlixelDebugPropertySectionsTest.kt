@@ -31,16 +31,16 @@ import kotlin.test.assertSame
 import kotlin.test.assertTrue
 import org.flixelgdx.collections.FlixelArray
 import org.flixelgdx.debug.FlixelDebugObjectIds
-import org.flixelgdx.debug.feeds.FlixelDebugInspector
-import org.flixelgdx.debug.inspector.FlixelDebugProperty
-import org.flixelgdx.debug.inspector.FlixelDebugSection
-import org.flixelgdx.debug.inspector.FlixelDebugValue
+import org.flixelgdx.debug.feeds.FlixelDebugProperties
+import org.flixelgdx.debug.properties.FlixelDebugProperty
+import org.flixelgdx.debug.properties.FlixelDebugSection
+import org.flixelgdx.debug.properties.FlixelDebugValue
 import org.flixelgdx.debug.remote.FlixelDebugMessageReader
 import org.flixelgdx.debug.remote.FlixelDebugMessageWriter
 import org.flixelgdx.debug.remote.FlixelDebugProtocol
 import org.flixelgdx.util.FlixelString
 
-class FlixelDebugInspectorsTest {
+class FlixelDebugPropertySectionsTest {
 
   enum class Mood {
     CALM,
@@ -60,12 +60,12 @@ class FlixelDebugInspectorsTest {
     var weapon: Weapon? = Weapon(6)
   }
 
-  private val inspector = FlixelDebugInspector(FlixelDebugObjectIds())
+  private val properties = FlixelDebugProperties(FlixelDebugObjectIds())
 
   private fun section(title: String, selected: Any): FlixelDebugSection {
-    inspector.select(selected)
+    properties.select(selected)
     val sections = FlixelArray<FlixelDebugSection>()
-    inspector.collectSections(sections)
+    properties.collectSections(sections)
     return (0 until sections.size).map { sections[it] }.first { it.displayName == title }
   }
 
@@ -95,7 +95,7 @@ class FlixelDebugInspectorsTest {
 
   @Test
   fun inspectRegistersRowsForEachType() {
-    inspector.inspect<Player>("Player") {
+    properties.inspect<Player>("Player") {
       int("Health", Player::health) { p, v -> p.health = v }
       float("Speed") { it.speed }
       long("Score", Player::score) { p, v -> p.score = v }
@@ -132,7 +132,7 @@ class FlixelDebugInspectorsTest {
 
   @Test
   fun inspectViaReadsFromTheRelatedObject() {
-    inspector.inspect("Weapon", via = Player::weapon) {
+    properties.inspect("Weapon", via = Player::weapon) {
       int("Ammo", Weapon::ammo) { w, v -> w.ammo = v }
     }
     val player = Player()
@@ -145,28 +145,28 @@ class FlixelDebugInspectorsTest {
 
   @Test
   fun reifiedHelpersMatchTheClassBasedCalls() {
-    inspector.inspect<Player>("Player") { int("Health") { it.health } }
-    assertTrue(inspector.isRegistered<Player>())
+    properties.inspect<Player>("Player") { int("Health") { it.health } }
+    assertTrue(properties.isRegistered<Player>())
 
     val player = Player()
-    inspector.select(player)
-    assertSame(player, inspector.selectedAs<Player>())
-    assertNull(inspector.selectedAs<Weapon>())
+    properties.select(player)
+    assertSame(player, properties.selectedAs<Player>())
+    assertNull(properties.selectedAs<Weapon>())
 
-    assertTrue(inspector.unregister<Player>())
-    assertFalse(inspector.isRegistered<Player>())
+    assertTrue(properties.unregister<Player>())
+    assertFalse(properties.isRegistered<Player>())
   }
 
   @Test
   fun onSelectOnlyFiresForTheType() {
     val seen = mutableListOf<Player>()
-    val listener = inspector.onSelect<Player> { seen += it }
+    val listener = properties.onSelect<Player> { seen += it }
     val player = Player()
 
-    inspector.select(Weapon(1))
-    inspector.select(player)
-    inspector.removeSelectionListener(listener)
-    inspector.select(Player())
+    properties.select(Weapon(1))
+    properties.select(player)
+    properties.removeSelectionListener(listener)
+    properties.select(Player())
 
     assertEquals(listOf(player), seen)
   }
