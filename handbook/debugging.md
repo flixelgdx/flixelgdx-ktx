@@ -1,8 +1,8 @@
-# Debugging Tools: Watches, Commands, Inspector Sections, and Panels
+# Debugging Tools: Watches, Commands, Properties Sections, and Panels
 
 The FlixelGDX debugger app shows live values, runs console commands, inspects objects, and hosts custom panels. Its
 Java API is built from small listener objects and factory calls. This guide covers the Kotlin layer on top: blocks
-that group debug setup, typed watches, console commands with named help text, inspector sections written as lists of
+that group debug setup, typed watches, console commands with named help text, properties sections written as lists of
 rows, and a builder for whole panels.
 
 For what the debugger is and how to connect it, read the framework's
@@ -14,7 +14,7 @@ comes from `org.flixelgdx.ktx.debug`.
 1. [Grouping debug setup with debugOnly](#grouping-debug-setup-with-debugonly)
 2. [Watches](#watches)
 3. [Console commands](#console-commands)
-4. [Inspector sections](#inspector-sections)
+4. [Properties sections](#properties-sections)
 5. [Reacting to the selection](#reacting-to-the-selection)
 6. [Property grids](#property-grids)
 7. [Custom panels](#custom-panels)
@@ -86,13 +86,13 @@ The handler receives the words typed after the command name:
 Each default is `0` (or `false`) unless you pass one. Registering a name again replaces the old command,
 `"give" in Flixel.debug.console` checks for one, and `Flixel.debug.console -= "give"` removes it.
 
-## Inspector sections
+## Properties sections
 
-When you select an object in the debugger's inspector, it shows sections of rows describing it. `inspect<T>(...)` adds
+When you select an object in the debugger's properties panel, it shows sections of rows describing it. `inspect<T>(...)` adds
 a section for every selected object of type `T` (and its subclasses):
 
 ```kotlin
-Flixel.debug.inspector.inspect<Player>("Player") {
+Flixel.debug.properties.inspect<Player>("Player") {
   int("Health", Player::health) { p, v -> p.health = v } // Editable, because it has a setter.
   float("Speed") { it.speed }                              // Read-only.
   enum("State", get = Player::state)
@@ -112,7 +112,7 @@ To describe an object that hangs off the selection, such as the player's weapon,
 whenever `via` returns `null`:
 
 ```kotlin
-Flixel.debug.inspector.inspect("Weapon", via = Player::weapon) {
+Flixel.debug.properties.inspect("Weapon", via = Player::weapon) {
   int("Ammo", Weapon::ammo) { w, v -> w.ammo = v }
 }
 ```
@@ -123,10 +123,10 @@ Flixel.debug.inspector.inspect("Weapon", via = Player::weapon) {
 
 | Helper                         | What it does                                                                  |
 |--------------------------------|-------------------------------------------------------------------------------|
-| `inspector.selectedAs<T>()`    | The selected object if it is a `T`, otherwise `null`.                         |
-| `inspector.onSelect<T> { }`    | Runs the block whenever a `T` is selected. Keep the returned listener to remove it with `removeSelectionListener(...)`. |
-| `inspector.awaitSelectionOf<T>()` | Suspends a [coroutine](coroutines.md) until a `T` is selected, then returns it. |
-| `inspector.awaitSelection()`   | The same, for any object.                                                     |
+| `properties.selectedAs<T>()`   | The selected object if it is a `T`, otherwise `null`.                         |
+| `properties.onSelect<T> { }`   | Runs the block whenever a `T` is selected. Keep the returned listener to remove it with `removeSelectionListener(...)`. |
+| `properties.awaitSelectionOf<T>()` | Suspends a [coroutine](coroutines.md) until a `T` is selected, then returns it. |
+| `properties.awaitSelection()`   | The same, for any object.                                                     |
 
 The await functions come from `org.flixelgdx.ktx.async`. They make a command that asks you to pick a target read
 naturally:
@@ -135,7 +135,7 @@ naturally:
 Flixel.debug.console.command("kill", description = "Kills the enemy you pick next.") {
   launch {
     Flixel.info("Pick an enemy to kill.")
-    Flixel.debug.inspector.awaitSelectionOf<Enemy>().kill()
+    Flixel.debug.properties.awaitSelectionOf<Enemy>().kill()
   }
 }
 ```
@@ -145,10 +145,10 @@ Selecting objects of other types, and clearing the selection, are ignored.
 ## Property grids
 
 A property grid is a panel widget that shows named values in foldable sections. `group(...)` adds a section with the
-same row functions as inspector sections, except that getters take no argument:
+same row functions as properties sections, except that getters take no argument:
 
 ```kotlin
-val grid = FlixelDebugProperties()
+val grid = FlixelDebugPropertyGrid()
   .group("Enemy AI") {
     int("Active enemies") { enemies.countLiving() }
     float("Aggression", { ai.aggression }) { ai.aggression = it }
@@ -287,7 +287,7 @@ Both compile down to a plain `Int`, so they cost nothing at runtime.
 ## Check your understanding
 
 1. Why prefer `float("Speed") { player.speed }` over `value("Speed") { player.speed }` in a watch?
-2. An inspector row for `Health` is read-only in the app, but you want to edit it. What is missing?
+2. A properties row for `Health` is read-only in the app, but you want to edit it. What is missing?
 3. Your table's rows never change in the app, even though you build them in `onUpdate`. Where should the `row` calls
    be?
 

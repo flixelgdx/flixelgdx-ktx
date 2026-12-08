@@ -25,17 +25,17 @@
 
 package org.flixelgdx.ktx.debug
 
-import org.flixelgdx.debug.inspector.FlixelPropertyBuilder
-import org.flixelgdx.debug.ui.FlixelDebugProperties
+import org.flixelgdx.debug.properties.FlixelPropertyBuilder
+import org.flixelgdx.debug.ui.FlixelDebugPropertyGrid
 import org.flixelgdx.util.FlixelString
 
 /**
  * Adds a foldable section of live rows to this property grid.
  *
- * This is [FlixelDebugProperties.section] with the rows written as a block. It has a different name
- * because Kotlin always prefers the Java member, which takes a plain lambda with `it`:
+ * This is [FlixelDebugPropertyGrid.section] with the rows written as a block. It has a different
+ * name because Kotlin always prefers the Java member, which takes a plain lambda with `it`:
  * ```kotlin
- * val grid = FlixelDebugProperties()
+ * val grid = FlixelDebugPropertyGrid()
  *   .group("Enemy AI") {
  *     int("Active enemies") { enemies.countLiving() }
  *     float("Aggression", { ai.aggression }) { ai.aggression = it }
@@ -51,10 +51,10 @@ import org.flixelgdx.util.FlixelString
  * @param build Adds the section's rows.
  * @return This grid, for chaining.
  */
-inline fun FlixelDebugProperties.group(
+inline fun FlixelDebugPropertyGrid.group(
   title: String,
   crossinline build: FlixelPropertyBuilder.() -> Unit,
-): FlixelDebugProperties = section(title) { it.build() }
+): FlixelDebugPropertyGrid = section(title) { it.build() }
 
 /**
  * Marks the row added last as read once when [once] is `true`.

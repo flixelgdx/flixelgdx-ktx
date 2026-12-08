@@ -46,7 +46,7 @@
 /// }
 /// ```
 ///
-/// The debugger inspector can be awaited too, with `awaitSelection()` or `awaitSelectionOf<T>()`,
+/// The debugger's properties selection can be awaited too, with `awaitSelection()` or `awaitSelectionOf<T>()`,
 /// which is handy for console commands that ask you to pick an object.
 ///
 /// ## Canceling

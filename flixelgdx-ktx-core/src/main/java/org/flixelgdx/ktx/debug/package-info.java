@@ -1,4 +1,4 @@
-/// Kotlin DSLs for the FlixelGDX debugger: watches, console commands, inspectors, and panels.
+/// Kotlin DSLs for the FlixelGDX debugger: watches, console commands, properties sections, and panels.
 ///
 /// Debugger calls are safe to leave in release builds, since they cost almost nothing there.
 /// Wrapping your setup in `debugOnly { }` skips even that and keeps every debug registration of a
@@ -25,13 +25,13 @@
 /// }
 /// ```
 ///
-/// ## Inspectors
+/// ## Properties sections
 ///
-/// `inspect<T>` adds a section to the inspector for every selected object of type `T`. A property
+/// `inspect<T>` adds a section to the properties panel for every selected object of type `T`. A property
 /// with a setter is editable, and one without is read-only:
 ///
 /// ```kotlin
-/// Flixel.debug.inspector.inspect<Player>("Player") {
+/// Flixel.debug.properties.inspect<Player>("Player") {
 ///   int("Health", Player::health) { p, v -> p.health = v }
 ///   float("Speed") { it.speed }
 ///   enum("State", get = Player::state)

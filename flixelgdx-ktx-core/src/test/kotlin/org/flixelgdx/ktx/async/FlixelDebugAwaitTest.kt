@@ -27,7 +27,7 @@ import kotlin.test.Test
 import kotlin.test.assertNull
 import kotlin.test.assertSame
 import org.flixelgdx.debug.FlixelDebugObjectIds
-import org.flixelgdx.debug.feeds.FlixelDebugInspector
+import org.flixelgdx.debug.feeds.FlixelDebugProperties
 
 class FlixelDebugAwaitTest {
 
@@ -35,20 +35,20 @@ class FlixelDebugAwaitTest {
 
   private class Coin
 
-  private val inspector = FlixelDebugInspector(FlixelDebugObjectIds())
+  private val properties = FlixelDebugProperties(FlixelDebugObjectIds())
 
   @Test
   fun awaitSelectionOfSkipsOtherTypes() {
     var picked: Enemy? = null
-    launch { picked = inspector.awaitSelectionOf<Enemy>() }
+    launch { picked = properties.awaitSelectionOf<Enemy>() }
     Dispatcher.update()
 
-    inspector.select(Coin())
+    properties.select(Coin())
     Dispatcher.update()
     assertNull(picked)
 
     val enemy = Enemy()
-    inspector.select(enemy)
+    properties.select(enemy)
     Dispatcher.update()
     assertSame(enemy, picked)
   }
@@ -57,19 +57,19 @@ class FlixelDebugAwaitTest {
   fun awaitSelectionRemovesItsListenerWithoutSkippingOthers() {
     var first: Any? = null
     var other: Any? = null
-    launch { first = inspector.awaitSelection() }
+    launch { first = properties.awaitSelection() }
     Dispatcher.update()
-    inspector.addSelectionListener { other = it }
+    properties.addSelectionListener { other = it }
 
     val coin = Coin()
-    inspector.select(coin)
+    properties.select(coin)
     Dispatcher.update()
     assertSame(coin, first)
     assertSame(coin, other, "the listener after the waiter must still be called")
 
     // Once resumed, the waiter is gone and later selections only reach the other listener.
     val next = Enemy()
-    inspector.select(next)
+    properties.select(next)
     Dispatcher.update()
     assertSame(coin, first)
     assertSame(next, other)
@@ -78,12 +78,12 @@ class FlixelDebugAwaitTest {
   @Test
   fun cancellingStopsWaiting() {
     var picked: Any? = null
-    val job = launch { picked = inspector.awaitSelection() }
+    val job = launch { picked = properties.awaitSelection() }
     Dispatcher.update()
 
     job.cancel()
     Dispatcher.update()
-    inspector.select(Coin())
+    properties.select(Coin())
     Dispatcher.update()
 
     assertNull(picked)

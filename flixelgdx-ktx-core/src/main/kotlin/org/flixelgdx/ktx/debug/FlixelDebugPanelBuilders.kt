@@ -40,7 +40,7 @@ import org.flixelgdx.debug.ui.FlixelDebugNumber
 import org.flixelgdx.debug.ui.FlixelDebugPanel
 import org.flixelgdx.debug.ui.FlixelDebugPanels
 import org.flixelgdx.debug.ui.FlixelDebugProgress
-import org.flixelgdx.debug.ui.FlixelDebugProperties
+import org.flixelgdx.debug.ui.FlixelDebugPropertyGrid
 import org.flixelgdx.debug.ui.FlixelDebugScroll
 import org.flixelgdx.debug.ui.FlixelDebugSeparator
 import org.flixelgdx.debug.ui.FlixelDebugSlider
@@ -574,5 +574,5 @@ fun FlixelDebugContainer<*>.image(): FlixelDebugImage = addChild(FlixelDebugImag
  * @return The new property grid.
  */
 inline fun FlixelDebugContainer<*>.properties(
-  block: @FlixelDebugDsl FlixelDebugProperties.() -> Unit
-): FlixelDebugProperties = addChild(FlixelDebugProperties()).also { it.block() }
+  block: @FlixelDebugDsl FlixelDebugPropertyGrid.() -> Unit
+): FlixelDebugPropertyGrid = addChild(FlixelDebugPropertyGrid()).also { it.block() }

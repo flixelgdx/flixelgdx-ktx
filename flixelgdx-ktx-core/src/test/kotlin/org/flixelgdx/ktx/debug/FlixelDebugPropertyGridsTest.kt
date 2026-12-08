@@ -26,12 +26,12 @@ package org.flixelgdx.ktx.debug
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
-import org.flixelgdx.debug.inspector.FlixelDebugValue
-import org.flixelgdx.debug.inspector.FlixelPropertyBuilder
+import org.flixelgdx.debug.properties.FlixelDebugValue
+import org.flixelgdx.debug.properties.FlixelPropertyBuilder
 import org.flixelgdx.debug.remote.FlixelDebugMessageReader
 import org.flixelgdx.debug.remote.FlixelDebugMessageWriter
 import org.flixelgdx.debug.remote.FlixelDebugProtocol
-import org.flixelgdx.debug.ui.FlixelDebugProperties
+import org.flixelgdx.debug.ui.FlixelDebugPropertyGrid
 
 class FlixelDebugPropertyGridsTest {
 
@@ -123,7 +123,7 @@ class FlixelDebugPropertyGridsTest {
   @Test
   fun groupAddsASectionToTheGrid() {
     val grid =
-      FlixelDebugProperties().group("AI") { all() }.group("World") { double("Time") { time } }
+      FlixelDebugPropertyGrid().group("AI") { all() }.group("World") { double("Time") { time } }
 
     assertEquals(2, grid.sectionCount)
     assertFalse(paused)

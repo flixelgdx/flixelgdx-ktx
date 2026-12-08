@@ -21,21 +21,21 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-@file:JvmName("FlixelDebugInspectors")
+@file:JvmName("FlixelDebugPropertySections")
 
 package org.flixelgdx.ktx.debug
 
-import org.flixelgdx.debug.feeds.FlixelDebugInspector
-import org.flixelgdx.debug.inspector.FlixelSectionBuilder
+import org.flixelgdx.debug.feeds.FlixelDebugProperties
+import org.flixelgdx.debug.properties.FlixelSectionBuilder
 import org.flixelgdx.util.FlixelString
 
 /**
- * Shows a section for every selected object of type [T] in the inspector.
+ * Shows a section for every selected object of type [T] in the properties panel.
  *
- * This is [FlixelDebugInspector.register] with the class taken from the type argument and the rows
+ * This is [FlixelDebugProperties.register] with the class taken from the type argument and the rows
  * written as a block:
  * ```kotlin
- * Flixel.debug.inspector.inspect<Player>("Player") {
+ * Flixel.debug.properties.inspect<Player>("Player") {
  *   int("Health", Player::health) { p, v -> p.health = v } // Editable, because it has a setter.
  *   float("Speed") { it.speed }                              // Read-only.
  *   enum("State", get = Player::state)
@@ -48,10 +48,10 @@ import org.flixelgdx.util.FlixelString
  * such as `Player::health` compiles to a direct read, and numbers are never boxed.
  *
  * @param T The class to describe. Subclasses show this section too.
- * @param displayName The section's title in the inspector.
+ * @param displayName The section's title in the properties panel.
  * @param build Adds the section's rows.
  */
-inline fun <reified T : Any> FlixelDebugInspector.inspect(
+inline fun <reified T : Any> FlixelDebugProperties.inspect(
   displayName: String,
   crossinline build: FlixelSectionBuilder<T>.() -> Unit,
 ) {
@@ -63,19 +63,19 @@ inline fun <reified T : Any> FlixelDebugInspector.inspect(
  *
  * The section is hidden when [via] returns `null`:
  * ```kotlin
- * Flixel.debug.inspector.inspect("Weapon", via = Player::weapon) {
+ * Flixel.debug.properties.inspect("Weapon", via = Player::weapon) {
  *   int("Ammo", Weapon::ammo) { w, v -> w.ammo = v }
  * }
  * ```
  *
  * @param T The class whose selection shows the section.
  * @param R The type of the related object the rows read from.
- * @param displayName The section's title in the inspector.
+ * @param displayName The section's title in the properties panel.
  * @param via Finds the related object, or returns `null` to hide the section.
  * @param build Adds the section's rows.
  * @see FlixelSectionBuilder.find
  */
-inline fun <reified T : Any, R> FlixelDebugInspector.inspect(
+inline fun <reified T : Any, R> FlixelDebugProperties.inspect(
   displayName: String,
   crossinline via: (T) -> R?,
   crossinline build: FlixelSectionBuilder<R>.() -> Unit,
@@ -84,18 +84,18 @@ inline fun <reified T : Any, R> FlixelDebugInspector.inspect(
 }
 
 /**
- * Removes the inspector section registered for [T].
+ * Removes the properties section registered for [T].
  *
  * @return `true` if a section was removed.
  */
-inline fun <reified T : Any> FlixelDebugInspector.unregister(): Boolean = unregister(T::class.java)
+inline fun <reified T : Any> FlixelDebugProperties.unregister(): Boolean = unregister(T::class.java)
 
 /**
  * Returns whether a section is registered for [T].
  *
  * @return `true` if [T] has a section.
  */
-inline fun <reified T : Any> FlixelDebugInspector.isRegistered(): Boolean =
+inline fun <reified T : Any> FlixelDebugProperties.isRegistered(): Boolean =
   isRegistered(T::class.java)
 
 /**
@@ -103,22 +103,22 @@ inline fun <reified T : Any> FlixelDebugInspector.isRegistered(): Boolean =
  *
  * @return The selection as a [T], or `null`.
  */
-inline fun <reified T : Any> FlixelDebugInspector.selectedAs(): T? = selected as? T
+inline fun <reified T : Any> FlixelDebugProperties.selectedAs(): T? = selected as? T
 
 /**
  * Calls [listener] whenever the selection changes to an object of type [T].
  *
  * Selections of other types, and clearing the selection, are ignored. Keep the returned listener to
- * remove it later with [FlixelDebugInspector.removeSelectionListener].
+ * remove it later with [FlixelDebugProperties.removeSelectionListener].
  *
  * @param listener Runs with the newly selected [T].
  * @return The listener that was added.
  */
-inline fun <reified T : Any> FlixelDebugInspector.onSelect(
+inline fun <reified T : Any> FlixelDebugProperties.onSelect(
   crossinline listener: (T) -> Unit
-): FlixelDebugInspector.SelectionListener {
+): FlixelDebugProperties.SelectionListener {
   val selectionListener =
-    FlixelDebugInspector.SelectionListener { selected -> if (selected is T) listener(selected) }
+    FlixelDebugProperties.SelectionListener { selected -> if (selected is T) listener(selected) }
   addSelectionListener(selectionListener)
   return selectionListener
 }

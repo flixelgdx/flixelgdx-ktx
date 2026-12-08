@@ -53,7 +53,7 @@ The `flixelgdx-ktx-core` module. Every game that uses the extension has it.
 | 5 | [Math and Colors](math-and-colors.md) | Vector and rectangle operators, destructuring, color builders, and easing ranges. |
 | 6 | [Saving with Property Delegates](saving.md) | `var volume by save(1f)`, and when the data actually reaches the disk. |
 | 7 | [Coroutines](coroutines.md) | `launch`, `delay`, awaiting tweens, signals, and animations, cancellation, and custom awaits. |
-| 8 | [Debugging Tools](debugging.md) | `debugOnly { }`, watches, console commands, inspector sections, and panel builders. |
+| 8 | [Debugging Tools](debugging.md) | `debugOnly { }`, watches, console commands, properties sections, and panel builders. |
 
 ## Part 2: The UI extensions
 
