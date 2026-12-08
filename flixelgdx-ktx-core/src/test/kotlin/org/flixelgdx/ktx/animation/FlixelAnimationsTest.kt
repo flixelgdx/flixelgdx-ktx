@@ -48,7 +48,7 @@ class FlixelAnimationsTest {
   @Test
   fun `add with a range registers those frames at the given rate`() {
     val sprite = atlasSprite("a", "b", "c", "d")
-    val atlas = sprite.atlasRegions
+    val atlas = sprite.atlasRegions!!
 
     sprite.animations { add("clip", 1..2, frameRate = 10, loop = false) }
 
@@ -64,7 +64,7 @@ class FlixelAnimationsTest {
   @Test
   fun `add with an array keeps order and repeats and loops by default`() {
     val sprite = atlasSprite("a", "b", "c")
-    val atlas = sprite.atlasRegions
+    val atlas = sprite.atlasRegions!!
 
     sprite.animations { add("clip", intArrayOf(2, 0, 2)) }
 
@@ -80,7 +80,7 @@ class FlixelAnimationsTest {
   @Test
   fun `addByIndices picks numbered frames by name`() {
     val sprite = atlasSprite("dance0000", "dance0001", "dance0002", "dance-alt0001")
-    val atlas = sprite.atlasRegions
+    val atlas = sprite.atlasRegions!!
 
     sprite.animations {
       addByIndices("left", "dance", 0..1)
@@ -100,7 +100,7 @@ class FlixelAnimationsTest {
   @Test
   fun `addByIndices honors the postfix`() {
     val sprite = atlasSprite("run0000.png", "run0001.png", "run0001")
-    val atlas = sprite.atlasRegions
+    val atlas = sprite.atlasRegions!!
 
     sprite.animations { addByIndices("run", "run", intArrayOf(1), postfix = ".png") }
 
