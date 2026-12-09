@@ -2,7 +2,7 @@
 # Bump any version that has a newer stable release before publishing.
 
 [versions]
-detekt = "2.0.0-alpha.6"
+detekt = "2.0.0-alpha.7"
 dokka = "2.3.0"
 flixelgdx = "0.7.5"
 flixelgdx-ui = "1.0.2"
